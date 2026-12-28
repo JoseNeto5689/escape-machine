@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://bas7dj6up8fsy"]
+
+[ext_resource type="Script" uid="uid://bs24o7vc44t48" path="res://scenes/train_whistle/train_whistle.gd" id="1_lupsp"]
+[ext_resource type="AudioStream" uid="uid://dlat1bttbatbt" path="res://assets/music/soundsgoodmusic-train-whistle-306031.mp3" id="2_bhwnh"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_qiyyl"]
+radius = 16.03122
+
+[node name="Whistle" type="Node2D" unique_id=53195114]
+script = ExtResource("1_lupsp")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=256483754]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1663940856]
+shape = SubResource("CircleShape2D_qiyyl")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=833760459]
+stream = ExtResource("2_bhwnh")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]

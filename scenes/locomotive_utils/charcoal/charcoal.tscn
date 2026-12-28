@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://ch7sg4makm0mq"]
+
+[ext_resource type="Script" uid="uid://csr78au1qdivk" path="res://scenes/locomotive_utils/charcoal/charcoal.gd" id="1_rdy7c"]
+[ext_resource type="Texture2D" uid="uid://sjkw1s1aisn2" path="res://assets/ui/progress_bar/progress-bar-circle.png" id="2_q27dv"]
+[ext_resource type="Texture2D" uid="uid://c02stxpguhbn0" path="res://assets/ui/progress_bar/progress-bar-frame.png" id="3_0xsy0"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ckd4n"]
+radius = 15.0
+
+[node name="Charcoal" type="Node2D" unique_id=1752703080]
+script = ExtResource("1_rdy7c")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=175929076]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1570313427]
+shape = SubResource("CircleShape2D_ckd4n")
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="." unique_id=139001818]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -9.0
+offset_top = -50.0
+offset_right = 119.0
+offset_bottom = 78.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.15, 0.15)
+fill_mode = 4
+texture_under = ExtResource("2_q27dv")
+texture_over = ExtResource("3_0xsy0")
+texture_progress = ExtResource("2_q27dv")
+tint_under = Color(0.28, 0.28, 0.28, 1)
+tint_over = Color(1, 1, 1, 0)
+tint_progress = Color(0, 1, 0.12941177, 1)
+
+[node name="Timer" type="Timer" parent="." unique_id=1418592420]
+wait_time = 5.0
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

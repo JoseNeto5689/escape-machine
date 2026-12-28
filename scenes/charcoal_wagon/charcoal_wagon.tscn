@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://fmj5wi0437p6"]
+
+[ext_resource type="Texture2D" uid="uid://dtklb0acilgca" path="res://assets/own/coal_0001.png" id="1_ki6tw"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6wpp6"]
+size = Vector2(1072, 20)
+
+[node name="CharcoalWagon" type="Node2D" unique_id=1738444911]
+
+[node name="CarriageV18Car10" type="Sprite2D" parent="." unique_id=228588453]
+texture_filter = 1
+position = Vector2(-297, -335)
+scale = Vector2(8, 8)
+texture = ExtResource("1_ki6tw")
+flip_h = true
+
+[node name="StaticBody2D3" type="StaticBody2D" parent="." unique_id=2126117916]
+position = Vector2(2, -8)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D3" unique_id=1017419864]
+position = Vector2(5, 75)
+shape = SubResource("RectangleShape2D_6wpp6")
+
+[node name="Timer" type="Timer" parent="." unique_id=813265199]
+wait_time = 3.0
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

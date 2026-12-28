@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://bebrwx60vyuww"]
+
+[ext_resource type="Script" uid="uid://vx4u38osbn0d" path="res://scenes/wagon/wagon.gd" id="1_6wpp6"]
+[ext_resource type="Texture2D" uid="uid://d2d6ycnfbjo8v" path="res://assets/own/train.png" id="2_6wpp6"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6wpp6"]
+size = Vector2(1025.5, 20)
+
+[node name="Wagon" type="Node2D" unique_id=1738444911]
+script = ExtResource("1_6wpp6")
+
+[node name="CarriageV18Car10" type="Sprite2D" parent="." unique_id=228588453]
+texture_filter = 1
+position = Vector2(-2, 0)
+scale = Vector2(4, 4)
+texture = ExtResource("2_6wpp6")
+
+[node name="StaticBody2D3" type="StaticBody2D" parent="." unique_id=2126117916]
+position = Vector2(-317, 323)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D3" unique_id=1017419864]
+position = Vector2(315.25, -241)
+shape = SubResource("RectangleShape2D_6wpp6")
+
+[node name="Timer" type="Timer" parent="." unique_id=813265199]
+wait_time = 3.0
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

@@ -1,0 +1,128 @@
+[gd_scene format=3 uid="uid://dvg85arnvb3k7"]
+
+[ext_resource type="Script" uid="uid://b32j1wv63v8xj" path="res://scenes/train_speed/train_speed.gd" id="1_7hwwu"]
+[ext_resource type="PackedScene" uid="uid://bl366u0tyt6nr" path="res://scenes/ui/speed_meter.tscn" id="2_uimpe"]
+[ext_resource type="Texture2D" uid="uid://bjoxcl3xit2nj" path="res://assets/pxo/danger_sign/WarningSign01.png" id="3_4wtvc"]
+[ext_resource type="Texture2D" uid="uid://00t8m5lsuute" path="res://assets/pxo/danger_sign/WarningSign02.png" id="4_uqr3i"]
+[ext_resource type="Texture2D" uid="uid://bsguyo6h721hb" path="res://assets/pxo/danger_sign/WarningSign03.png" id="5_3wflb"]
+[ext_resource type="Texture2D" uid="uid://dltmtxr58g4wc" path="res://assets/pxo/danger_sign/WarningSign04.png" id="6_r4q44"]
+[ext_resource type="Texture2D" uid="uid://dm4kbfx0s0kox" path="res://assets/pxo/danger_sign/WarningSign05.png" id="7_1uk0h"]
+[ext_resource type="Texture2D" uid="uid://bmrcsp5dd10ou" path="res://assets/pxo/danger_sign/WarningSign06.png" id="8_jqcks"]
+[ext_resource type="Texture2D" uid="uid://bdtxynlmed8wi" path="res://assets/pxo/danger_sign/WarningSign07.png" id="9_i2ilq"]
+[ext_resource type="Texture2D" uid="uid://cqc4rf4rt2mdt" path="res://assets/pxo/danger_sign/WarningSign08.png" id="10_35i4g"]
+[ext_resource type="Texture2D" uid="uid://ch0mduvkjjtov" path="res://assets/pxo/danger_sign/WarningSign09.png" id="11_vrews"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ccdne"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_4wtvc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_uqr3i")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_3wflb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_r4q44")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_1uk0h")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_jqcks")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_i2ilq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_35i4g")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_vrews")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]
+
+[sub_resource type="LabelSettings" id="LabelSettings_4wtvc"]
+font_size = 10
+font_color = Color(1, 0.6862745, 0.21176471, 1)
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(0.5, 0.5)
+
+[node name="TrainSpeed" type="Node" unique_id=1843283275]
+script = ExtResource("1_7hwwu")
+train_speed = 100
+velocity_decay = 5
+necessary_speed = 300
+necessary_speed_increase = 100
+
+[node name="SpeedCheck" type="Timer" parent="." unique_id=832943249]
+wait_time = 10.0
+autostart = true
+
+[node name="TimeToDie" type="Timer" parent="." unique_id=1111345088]
+wait_time = 10.0
+one_shot = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2116518971]
+
+[node name="Control" type="Control" parent="CanvasLayer" unique_id=1508609041]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="SpeedMeter" parent="CanvasLayer/Control" unique_id=1399723089 instance=ExtResource("2_uimpe")]
+visible = false
+position = Vector2(570, 42)
+scale = Vector2(2, 2)
+frame = 0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CanvasLayer/Control" unique_id=966737167]
+visible = false
+texture_filter = 1
+position = Vector2(565, 123)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_ccdne")
+autoplay = "default"
+
+[node name="Label" type="Label" parent="CanvasLayer/Control/AnimatedSprite2D" unique_id=2068989690]
+texture_filter = 1
+offset_left = -32.666676
+offset_top = 17.333336
+offset_right = 35.333324
+offset_bottom = 34.333336
+text = "Low Speed!"
+label_settings = SubResource("LabelSettings_4wtvc")
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="CanvasLayer/Control" unique_id=406023788]
+texture_filter = 1
+position = Vector2(565, 228)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_ccdne")
+autoplay = "default"
+
+[node name="Label" type="Label" parent="CanvasLayer/Control/AnimatedSprite2D2" unique_id=1957523596]
+texture_filter = 1
+offset_left = -35.000004
+offset_top = 14.5
+offset_right = 34.999996
+offset_bottom = 45.5
+text = "Speed Out
+of Control!"
+label_settings = SubResource("LabelSettings_4wtvc")
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[connection signal="timeout" from="SpeedCheck" to="." method="_on_speed_check_timeout"]
+[connection signal="timeout" from="TimeToDie" to="." method="_on_time_to_die_timeout"]
