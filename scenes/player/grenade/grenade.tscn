@@ -98,7 +98,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_iqkd4")
 }],
-"loop": false,
+"loop": 0,
 "name": &"default",
 "speed": 12.0
 }]
@@ -114,12 +114,13 @@ physics_material_override = SubResource("PhysicsMaterial_kv7g2")
 contact_monitor = true
 max_contacts_reported = 1
 script = ExtResource("1_kv7g2")
-strenght = 600
+strenght = 1000
 damage = 3
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=756390155]
 texture_filter = 1
 position = Vector2(1, 2)
+scale = Vector2(4, 4)
 texture = ExtResource("2_f1w6h")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1146636421]
@@ -127,13 +128,15 @@ position = Vector2(0, 1)
 shape = SubResource("CircleShape2D_1rcy7")
 
 [node name="Timer" type="Timer" parent="." unique_id=338144154]
+wait_time = 1.5
 one_shot = true
 autostart = true
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1593708933]
+[node name="Explosion" type="AnimatedSprite2D" parent="." unique_id=1593708933]
 visible = false
 texture_filter = 1
-position = Vector2(0, -44)
+position = Vector2(0, -202)
+scale = Vector2(4, 4)
 sprite_frames = SubResource("SpriteFrames_57amy")
 frame = 11
 frame_progress = 1.0
@@ -152,5 +155,5 @@ stream = ExtResource("4_d8uwx")
 volume_db = -12.0
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
-[connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
+[connection signal="animation_finished" from="Explosion" to="." method="_on_animated_sprite_2d_animation_finished"]
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

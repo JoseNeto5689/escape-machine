@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://p8wujk5qp86t"]
+
+[ext_resource type="Script" uid="uid://djs4xtcapt2tt" path="res://scenes/ammunition/ammunition.gd" id="1_8jryb"]
+[ext_resource type="Texture2D" uid="uid://sjkw1s1aisn2" path="res://assets/ui/progress_bar/progress-bar-circle.png" id="1_reubq"]
+[ext_resource type="Texture2D" uid="uid://c02stxpguhbn0" path="res://assets/ui/progress_bar/progress-bar-frame.png" id="2_8jryb"]
+[ext_resource type="PackedScene" uid="uid://djeygqeania4g" path="res://scenes/ui/interact_button.tscn" id="4_apeat"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_77ng1"]
+radius = 16.03122
+
+[node name="Ammunition" type="Node2D" unique_id=192945209]
+script = ExtResource("1_8jryb")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1682427177]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=145163817]
+shape = SubResource("CircleShape2D_77ng1")
+
+[node name="Timer" type="Timer" parent="." unique_id=1137774688]
+wait_time = 2.0
+one_shot = true
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="." unique_id=1055879763]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -9.0
+offset_top = -50.0
+offset_right = 119.0
+offset_bottom = 78.0
+grow_horizontal = 2
+grow_vertical = 2
+rotation = -0.004780701
+scale = Vector2(0.15, 0.15)
+fill_mode = 4
+texture_under = ExtResource("1_reubq")
+texture_over = ExtResource("2_8jryb")
+texture_progress = ExtResource("1_reubq")
+tint_under = Color(0.28, 0.28, 0.28, 1)
+tint_over = Color(1, 1, 1, 0)
+tint_progress = Color(0, 1, 0.12941177, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="InteractButton" parent="." unique_id=1573486593 instance=ExtResource("4_apeat")]
+visible = false
+offset_top = 33.0
+offset_bottom = 33.0
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

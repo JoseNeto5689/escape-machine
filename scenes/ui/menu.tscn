@@ -1,0 +1,172 @@
+[gd_scene format=3 uid="uid://c4eiovdy88tfc"]
+
+[ext_resource type="Script" uid="uid://cfkesvx0sreij" path="res://scenes/ui/menu.gd" id="1_wedc3"]
+[ext_resource type="PackedScene" uid="uid://bpbcg4rkc2ppc" path="res://scenes/parallax/background.tscn" id="2_w6y0u"]
+[ext_resource type="Texture2D" uid="uid://duv5vs3xk2cbh" path="res://assets/own/Train v2.png" id="3_5j7hh"]
+[ext_resource type="Texture2D" uid="uid://brpfudosxfcif" path="res://assets/own/wind.png" id="3_cx0sj"]
+[ext_resource type="Texture2D" uid="uid://jyoha1rcrill" path="res://assets/parallax/5.png" id="4_ntye7"]
+[ext_resource type="Texture2D" uid="uid://bvw44vmf4va4w" path="res://assets/own/FX001_01.png" id="5_ir0oc"]
+[ext_resource type="SpriteFrames" uid="uid://bs6o5sl45ryaa" path="res://assets/resources/thief.tres" id="5_y7dvm"]
+[ext_resource type="Texture2D" uid="uid://dpl0857eg68h2" path="res://assets/helicopter/helicopter_1.png" id="6_y7dvm"]
+[ext_resource type="Texture2D" uid="uid://xibn151u2wse" path="res://assets/helicopter/helicopter_2.png" id="7_ir0oc"]
+[ext_resource type="Texture2D" uid="uid://ccpqf43vus16w" path="res://assets/helicopter/helicopter_3.png" id="8_a7ikg"]
+[ext_resource type="Texture2D" uid="uid://dcan0a3ml3b3h" path="res://assets/helicopter/helicopter_4.png" id="9_v42es"]
+[ext_resource type="Texture2D" uid="uid://baxtyssks4aum" path="res://assets/helicopter/helicopter_5.png" id="10_47ju0"]
+[ext_resource type="Texture2D" uid="uid://6rva8fodbne1" path="res://assets/helicopter/helicopter_6.png" id="11_l7g7x"]
+[ext_resource type="Texture2D" uid="uid://bwgdmroqqcmpq" path="res://assets/helicopter/helicopter_7.png" id="12_1y541"]
+[ext_resource type="Texture2D" uid="uid://84veimu52v0" path="res://assets/helicopter/helicopter_8.png" id="13_5gu2s"]
+[ext_resource type="AudioStream" uid="uid://ch3rqn4oabypt" path="res://assets/music/lassolady.ogg" id="16_a7ikg"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_cghgw"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(1, 400, 1)
+gravity = Vector3(-100, 0, 0)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_a7ikg"]
+particle_flag_disable_z = true
+emission_shape_scale = Vector3(23, 1, 1)
+emission_shape = 3
+emission_box_extents = Vector3(1, 1, 1)
+gravity = Vector3(-10, -10, 0)
+linear_accel_min = -2.2351742e-06
+linear_accel_max = -2.2351742e-06
+radial_accel_min = -2.2351742e-06
+radial_accel_max = 7.4099975
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_rjaru"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_y7dvm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_ir0oc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_a7ikg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_v42es")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_47ju0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_l7g7x")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_1y541")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_5gu2s")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 24.0
+}]
+
+[sub_resource type="LabelSettings" id="LabelSettings_wedc3"]
+font_size = 32
+outline_size = 2
+outline_color = Color(0, 0, 0, 1)
+
+[node name="Menu" type="Control" unique_id=680298757]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_wedc3")
+
+[node name="Background" parent="." unique_id=1742433582 instance=ExtResource("2_w6y0u")]
+
+[node name="TrainV2" type="Sprite2D" parent="." unique_id=1991784377]
+texture_filter = 1
+position = Vector2(129, 216)
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("3_5j7hh")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=1628230488]
+visible = false
+position = Vector2(650, 140)
+amount = 800
+texture = ExtResource("3_cx0sj")
+lifetime = 15.0
+speed_scale = 3.0
+visibility_rect = Rect2(-2500, -100, 2500, 200)
+process_material = SubResource("ParticleProcessMaterial_cghgw")
+
+[node name="GPUParticles2D2" type="GPUParticles2D" parent="." unique_id=721053899]
+modulate = Color(1, 1, 1, 0.627451)
+position = Vector2(305, 130)
+scale = Vector2(1.2, 1.2)
+amount = 160
+texture = ExtResource("5_ir0oc")
+lifetime = 10.0
+preprocess = 3.02
+speed_scale = 4.0
+randomness = 0.6
+process_material = SubResource("ParticleProcessMaterial_a7ikg")
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="." unique_id=631917069]
+texture_filter = 1
+position = Vector2(158, 166)
+scale = Vector2(1.2, 1.2)
+sprite_frames = ExtResource("5_y7dvm")
+animation = &"idle_gun"
+autoplay = "idle_gun"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=706902664]
+texture_filter = 1
+position = Vector2(5, 32.999996)
+rotation = 0.1850049
+scale = Vector2(2.5, 2.5)
+sprite_frames = SubResource("SpriteFrames_rjaru")
+autoplay = "default"
+
+[node name="GroundBG" type="Parallax2D" parent="." unique_id=1815195165]
+scroll_offset = Vector2(-269, -71)
+repeat_size = Vector2(2304, 0)
+autoscroll = Vector2(-1600, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="GroundBG" unique_id=1428744882]
+position = Vector2(31.000002, -851.0001)
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("4_ntye7")
+centered = false
+
+[node name="Label" type="Label" parent="." unique_id=2049490718]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -339.0
+offset_top = 36.0
+offset_right = -27.0
+offset_bottom = 81.0
+grow_horizontal = 0
+text = "The Escape Machine"
+label_settings = SubResource("LabelSettings_wedc3")
+
+[node name="Button" type="Button" parent="." unique_id=1934083698]
+layout_mode = 0
+offset_left = 515.0
+offset_top = 98.0
+offset_right = 608.0
+offset_bottom = 129.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 1
+theme_override_font_sizes/font_size = 16
+text = "New Game"
+flat = true
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1126158252]
+stream = ExtResource("16_a7ikg")
+volume_db = -15.0
+autoplay = true
+max_distance = 100000.0
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

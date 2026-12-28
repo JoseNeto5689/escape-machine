@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://81l30mnjhyf3"]
+
+[ext_resource type="Script" uid="uid://dthreu6v5main" path="res://scenes/health_kit/health_kit.gd" id="1_otfx3"]
+[ext_resource type="Texture2D" uid="uid://dh0l5mjg6pule" path="res://assets/own/MedKit.png" id="2_apx3g"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wu1v4"]
+size = Vector2(20, 21)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rqssv"]
+size = Vector2(24, 21)
+
+[node name="HealthKit" type="RigidBody2D" unique_id=2046577418]
+collision_layer = 0
+script = ExtResource("1_otfx3")
+cure = 1
+
+[node name="BulletsSprite" type="Sprite2D" parent="." unique_id=1450025074]
+texture_filter = 1
+scale = Vector2(4, 3.667)
+texture = ExtResource("2_apx3g")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=324659115]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=713204857]
+position = Vector2(0, 0.5)
+scale = Vector2(3.2100248, 2.8011818)
+shape = SubResource("RectangleShape2D_wu1v4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1024418957]
+position = Vector2(0, 0.5)
+scale = Vector2(2.6528528, 2.8011818)
+shape = SubResource("RectangleShape2D_rqssv")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

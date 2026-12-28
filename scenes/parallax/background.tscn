@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://bpbcg4rkc2ppc"]
+
+[ext_resource type="Texture2D" uid="uid://cfcw0t1djyn4v" path="res://assets/parallax/1.png" id="1_alwup"]
+[ext_resource type="Texture2D" uid="uid://c7ygaw6dusp5t" path="res://assets/parallax/2.png" id="2_uvugg"]
+[ext_resource type="Texture2D" uid="uid://0c8mbk1j3has" path="res://assets/parallax/3.png" id="3_1msio"]
+[ext_resource type="Texture2D" uid="uid://bmx2tmt6yrmsq" path="res://assets/parallax/4.png" id="4_gpahs"]
+
+[node name="Background" type="Node2D" unique_id=1742433582]
+metadata/_edit_lock_ = true
+
+[node name="DistantBG" type="Parallax2D" parent="." unique_id=1401420421]
+scroll_scale = Vector2(0.5, 0.5)
+repeat_size = Vector2(768, 0)
+autoscroll = Vector2(-20, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="DistantBG" unique_id=665839198]
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("1_alwup")
+centered = false
+
+[node name="MontainsBG" type="Parallax2D" parent="." unique_id=1194894768]
+scroll_scale = Vector2(0.6, 0.6)
+repeat_size = Vector2(768, 0)
+autoscroll = Vector2(-40, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="MontainsBG" unique_id=1005035997]
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("2_uvugg")
+centered = false
+
+[node name="CloseMontainsBG" type="Parallax2D" parent="." unique_id=599860871]
+scroll_scale = Vector2(0.7, 0.7)
+repeat_size = Vector2(768, 0)
+autoscroll = Vector2(-80, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="CloseMontainsBG" unique_id=783818747]
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("3_1msio")
+centered = false
+
+[node name="TreesBG" type="Parallax2D" parent="." unique_id=502025408]
+scroll_scale = Vector2(0.8, 0.8)
+repeat_size = Vector2(768, 0)
+autoscroll = Vector2(-120, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="TreesBG" unique_id=1333467879]
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("4_gpahs")
+centered = false

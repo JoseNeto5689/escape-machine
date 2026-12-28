@@ -4,48 +4,68 @@
 [ext_resource type="PackedScene" uid="uid://cj8kq2m40tseu" path="res://scenes/player/projectile/projectile.tscn" id="2_dovo2"]
 [ext_resource type="SpriteFrames" uid="uid://bs6o5sl45ryaa" path="res://assets/resources/thief.tres" id="3_gmlin"]
 [ext_resource type="PackedScene" uid="uid://c531wjimgytq3" path="res://scenes/player/grenade/grenade.tscn" id="3_p47bc"]
-[ext_resource type="Script" uid="uid://dkhwjhrb30e8j" path="res://scenes/player/camera_2d.gd" id="4_lvxji"]
-[ext_resource type="Texture2D" uid="uid://c62fprdxjfgvq" path="res://assets/pxo/health_bar_1.png" id="6_0owmy"]
-[ext_resource type="Texture2D" uid="uid://cvfylcx1ot17i" path="res://assets/pxo/health_bar_2.png" id="7_qek5x"]
-[ext_resource type="Texture2D" uid="uid://d2t7tajb7eybo" path="res://assets/own/spentshell.png" id="8_5gtgg"]
-[ext_resource type="Texture2D" uid="uid://03kvparhxj3x" path="res://assets/pxo/right_mouse.png" id="8_je7p5"]
-[ext_resource type="Texture2D" uid="uid://w8065nac4da6" path="res://assets/own/grenade.png" id="9_h17s1"]
-[ext_resource type="Texture2D" uid="uid://cigyxrv6eb7gr" path="res://assets/pxo/left_mouse.png" id="10_fm80t"]
+[ext_resource type="PackedScene" uid="uid://dxkhb3y25wje4" path="res://scenes/player/HUD/HUD.tscn" id="5_0owmy"]
+[ext_resource type="Texture2D" uid="uid://curj1vhpbdah1" path="res://assets/guns/Ranitayas Guns Pack (16+ pixelart guns)/AssaultRifles/7Assoultrifle07.png" id="5_h17s1"]
+[ext_resource type="Script" uid="uid://bg0lk531yqnpl" path="res://scenes/player/gun_pivot.gd" id="7_5gtgg"]
+[ext_resource type="Texture2D" uid="uid://3oab5nk4ebpu" path="res://assets/guns/Ranitayas Guns Pack (16+ pixelart guns)/Shotguns/2Shotgun02.png" id="8_5gtgg"]
 [ext_resource type="AudioStream" uid="uid://b5j4mhbayyylw" path="res://assets/music/laser.wav" id="12_fm80t"]
 [ext_resource type="AudioStream" uid="uid://cp60fai2022ks" path="res://assets/music/Hit_02.wav" id="13_gx1jg"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_x7p2l"]
-height = 32.0
-
-[sub_resource type="LabelSettings" id="LabelSettings_je7p5"]
-font_size = 14
+radius = 22.0
+height = 114.0
 
 [node name="Player" type="CharacterBody2D" unique_id=1404735622]
 scale = Vector2(2, 2)
 collision_layer = 2
 collision_mask = 3
 script = ExtResource("1_8afob")
-SPEED = 200
+SPEED = 400
 JUMP_VELOCITY = 600
 projectile_scene = ExtResource("2_dovo2")
 grenade_scene = ExtResource("3_p47bc")
-life = 5
 bullets = 60
 grenades = 10
+shotgun_sprite = ExtResource("8_5gtgg")
+rifle_sprite = ExtResource("5_h17s1")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=240398439]
+position = Vector2(-1.5, -1.5)
 shape = SubResource("CapsuleShape2D_x7p2l")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1767137605]
 texture_filter = 1
 position = Vector2(2, 1)
+scale = Vector2(4, 4)
 sprite_frames = ExtResource("3_gmlin")
-animation = &"idle_gun"
-autoplay = "idle_gun"
+animation = &"walking"
+autoplay = "idle"
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=591895390]
-limit_bottom = 360
-script = ExtResource("4_lvxji")
+position = Vector2(0, -110)
+zoom = Vector2(0.7, 0.7)
+process_callback = 0
+position_smoothing_speed = 8.0
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1932012165]
+stream = ExtResource("12_fm80t")
+volume_db = -15.0
+
+[node name="HitSound" type="AudioStreamPlayer2D" parent="." unique_id=296209447]
+stream = ExtResource("13_gx1jg")
+
+[node name="GunPivot" type="Node2D" parent="." unique_id=644745052]
+position = Vector2(0, -9.5)
+script = ExtResource("7_5gtgg")
+
+[node name="Sprite2D" type="Sprite2D" parent="GunPivot" unique_id=1286859239]
+texture_filter = 1
+position = Vector2(20, 0)
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("8_5gtgg")
+
+[node name="Marker2D" type="Marker2D" parent="GunPivot" unique_id=1252573658]
+position = Vector2(65, 0)
 
 [node name="JumpTimer" type="Timer" parent="." unique_id=1641115740]
 wait_time = 0.15
@@ -59,93 +79,7 @@ one_shot = true
 wait_time = 2.0
 one_shot = true
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2058683755]
-
-[node name="TextureProgressBar" type="TextureProgressBar" parent="CanvasLayer" unique_id=433324010]
-texture_filter = 1
-offset_left = 20.0
-offset_top = 22.0
-offset_right = 68.0
-offset_bottom = 35.0
-scale = Vector2(3, 2.5)
-value = 100.0
-texture_under = ExtResource("6_0owmy")
-texture_progress = ExtResource("7_qek5x")
-metadata/_edit_use_anchors_ = true
-
-[node name="Panel" type="Panel" parent="CanvasLayer" unique_id=207279540]
-offset_left = 23.0
-offset_top = 283.0
-offset_right = 63.0
-offset_bottom = 340.0
-
-[node name="RightMouse" type="Sprite2D" parent="CanvasLayer/Panel" unique_id=1664501570]
-z_index = 1
-texture_filter = 1
-position = Vector2(88, 53)
-texture = ExtResource("8_je7p5")
-
-[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Panel" unique_id=1073505594]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Panel/VBoxContainer" unique_id=519601534]
-texture_filter = 1
-custom_minimum_size = Vector2(0, 30)
-layout_mode = 2
-texture = ExtResource("8_5gtgg")
-stretch_mode = 3
-
-[node name="Label" type="Label" parent="CanvasLayer/Panel/VBoxContainer" unique_id=581685891]
-layout_mode = 2
-text = "00"
-label_settings = SubResource("LabelSettings_je7p5")
-horizontal_alignment = 1
-
-[node name="Panel2" type="Panel" parent="CanvasLayer" unique_id=1941732150]
-offset_left = 73.0
-offset_top = 283.0
-offset_right = 113.0
-offset_bottom = 340.0
-
-[node name="LeftMouse" type="Sprite2D" parent="CanvasLayer/Panel2" unique_id=896077256]
-texture_filter = 1
-position = Vector2(-13, 53)
-texture = ExtResource("10_fm80t")
-
-[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Panel2" unique_id=1541880755]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Panel2/VBoxContainer" unique_id=767955454]
-texture_filter = 1
-clip_contents = true
-custom_minimum_size = Vector2(0, 30)
-layout_mode = 2
-texture = ExtResource("9_h17s1")
-expand_mode = 2
-stretch_mode = 3
-
-[node name="Label" type="Label" parent="CanvasLayer/Panel2/VBoxContainer" unique_id=540907696]
-layout_mode = 2
-text = "00"
-label_settings = SubResource("LabelSettings_je7p5")
-horizontal_alignment = 1
-
-[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1932012165]
-stream = ExtResource("12_fm80t")
-volume_db = -15.0
-
-[node name="HitSound" type="AudioStreamPlayer2D" parent="." unique_id=296209447]
-stream = ExtResource("13_gx1jg")
+[node name="HUD" parent="." unique_id=877141697 instance=ExtResource("5_0owmy")]
 
 [connection signal="timeout" from="JumpTimer" to="." method="_on_jump_timer_timeout"]
 [connection signal="timeout" from="BulletCoolDown" to="." method="_on_bullet_cool_down_timeout"]

@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://b8x7x5efsobxr"]
+
+[ext_resource type="Script" uid="uid://c7nveu6a8yx3j" path="res://scenes/ammunition_drop/ammunition.gd" id="1_61jds"]
+[ext_resource type="Texture2D" uid="uid://nuwjcfvtke43" path="res://assets/ammunition/ammo-pistol-alt 32px.png" id="1_uo05h"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wu1v4"]
+size = Vector2(20, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rqssv"]
+size = Vector2(20, 16)
+
+[node name="Ammunition" type="RigidBody2D" unique_id=2046577418]
+collision_layer = 0
+script = ExtResource("1_61jds")
+
+[node name="BulletsSprite" type="Sprite2D" parent="." unique_id=1450025074]
+texture_filter = 1
+texture = ExtResource("1_uo05h")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=324659115]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=713204857]
+shape = SubResource("RectangleShape2D_wu1v4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1024418957]
+shape = SubResource("RectangleShape2D_rqssv")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

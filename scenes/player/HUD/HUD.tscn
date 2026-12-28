@@ -1,0 +1,224 @@
+[gd_scene format=3 uid="uid://dxkhb3y25wje4"]
+
+[ext_resource type="Script" uid="uid://c778lp3hnus44" path="res://scenes/player/HUD/hud.gd" id="1_jckla"]
+[ext_resource type="PackedScene" uid="uid://3v5yknuy8n0r" path="res://scenes/pressure_gauge/pression_gauge.tscn" id="2_byqeb"]
+[ext_resource type="Texture2D" uid="uid://clt3s0mlpoter" path="res://assets/hp_bar/yellow/Asset 6.png" id="3_7uayf"]
+[ext_resource type="Texture2D" uid="uid://ca0ut432ryc4x" path="res://assets/hp_bar/yellow/Asset 2.png" id="4_tmvdd"]
+[ext_resource type="Texture2D" uid="uid://bfc45rk8xwf2m" path="res://assets/own/thief_idle.png" id="5_7uayf"]
+[ext_resource type="Texture2D" uid="uid://beqoip5mcjb3g" path="res://assets/hp_bar/yellow/Asset 4.png" id="6_jjftm"]
+[ext_resource type="Texture2D" uid="uid://curj1vhpbdah1" path="res://assets/guns/Ranitayas Guns Pack (16+ pixelart guns)/AssaultRifles/7Assoultrifle07.png" id="7_ei45v"]
+[ext_resource type="Texture2D" uid="uid://w8065nac4da6" path="res://assets/own/grenade.png" id="7_m261m"]
+[ext_resource type="Texture2D" uid="uid://3oab5nk4ebpu" path="res://assets/guns/Ranitayas Guns Pack (16+ pixelart guns)/Shotguns/2Shotgun02.png" id="8_m261m"]
+[ext_resource type="FontFile" uid="uid://brsrd73oh8mj2" path="res://assets/fonts/monogram.ttf" id="9_3t8tv"]
+[ext_resource type="Texture2D" uid="uid://vjxya44fi6f8" path="res://assets/own/thief_walking.png" id="11_3t8tv"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tmvdd"]
+atlas = ExtResource("5_7uayf")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jjftm"]
+atlas = ExtResource("5_7uayf")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wu1v4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tmvdd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jjftm")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 2.0
+}]
+
+[sub_resource type="LabelSettings" id="LabelSettings_wu1v4"]
+font = ExtResource("9_3t8tv")
+font_size = 300
+outline_size = 2
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6xy8b"]
+atlas = ExtResource("7_ei45v")
+region = Rect2(0, 0, 35, 11)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_rqssv"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6xy8b")
+}],
+"loop": 1,
+"name": &"rifle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_m261m")
+}],
+"loop": 1,
+"name": &"shotgun",
+"speed": 5.0
+}]
+
+[sub_resource type="LabelSettings" id="LabelSettings_m261m"]
+font = ExtResource("9_3t8tv")
+font_size = 40
+outline_size = 2
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="QuadMesh" id="QuadMesh_6xy8b"]
+
+[node name="HUD" type="CanvasLayer" unique_id=877141697]
+script = ExtResource("1_jckla")
+
+[node name="TopLeft" type="Control" parent="." unique_id=235808330]
+layout_mode = 3
+anchor_left = 0.9
+anchor_top = 0.15
+anchor_right = 0.9
+anchor_bottom = 0.15
+grow_horizontal = 0
+
+[node name="PressionGauge" parent="TopLeft" unique_id=1030110494 instance=ExtResource("2_byqeb")]
+scale = Vector2(0.5, 0.5)
+
+[node name="TopRight" type="Control" parent="." unique_id=1000676127]
+layout_mode = 3
+anchor_left = 0.05
+anchor_top = 0.07
+anchor_right = 0.05
+anchor_bottom = 0.07
+offset_right = 40.0
+offset_bottom = 40.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="TopRight" unique_id=65910979]
+layout_mode = 0
+offset_right = 1977.0
+offset_bottom = 603.0
+scale = Vector2(0.235, 0.235)
+value = 100.0
+texture_under = ExtResource("3_7uayf")
+texture_progress = ExtResource("4_tmvdd")
+texture_progress_offset = Vector2(600, 360)
+
+[node name="Polygon2D" type="Polygon2D" parent="TopRight/TextureProgressBar" unique_id=973568932]
+clip_children = 1
+polygon = PackedVector2Array(22.127655, 19.574463, 383.8298, 19.574463, 566.8085, 202.55319, 566.8085, 564.2554, 200.85104, 564.2554, 22.127655, 385.5319)
+
+[node name="ThiefWalking" type="AnimatedSprite2D" parent="TopRight/TextureProgressBar/Polygon2D" unique_id=1160732482]
+texture_filter = 1
+position = Vector2(357.44678, 534.4681)
+scale = Vector2(32, 32)
+sprite_frames = SubResource("SpriteFrames_wu1v4")
+autoplay = "default"
+
+[node name="TextureProgressBar2" type="TextureProgressBar" parent="TopRight" unique_id=891450099]
+layout_mode = 0
+offset_right = 1977.0
+offset_bottom = 603.0
+scale = Vector2(0.235, 0.235)
+value = 100.0
+texture_progress = ExtResource("6_jjftm")
+texture_progress_offset = Vector2(600, 505)
+
+[node name="Grenade" type="Sprite2D" parent="TopRight/TextureProgressBar2" unique_id=310437850]
+texture_filter = 1
+position = Vector2(474.89362, 771.0637)
+scale = Vector2(19.999998, 19.999998)
+texture = ExtResource("7_m261m")
+
+[node name="Label" type="Label" parent="TopRight/TextureProgressBar2" unique_id=742336423]
+layout_mode = 0
+offset_left = 628.085
+offset_top = 613.61694
+offset_right = 741.085
+offset_bottom = 851.61694
+text = "5"
+label_settings = SubResource("LabelSettings_wu1v4")
+
+[node name="BottomRight" type="Control" parent="." unique_id=1037488165]
+layout_mode = 3
+anchor_left = 0.92
+anchor_top = 0.9
+anchor_right = 0.92
+anchor_bottom = 0.9
+offset_left = -40.0
+offset_top = -40.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="BottomRight" unique_id=1055897675]
+texture_filter = 1
+scale = Vector2(6, 6)
+sprite_frames = SubResource("SpriteFrames_rqssv")
+animation = &"shotgun"
+
+[node name="Label" type="Label" parent="BottomRight" unique_id=1812835491]
+layout_mode = 0
+offset_left = 51.599976
+offset_top = 46.0
+offset_right = 132.59998
+offset_bottom = 81.0
+text = "5/12"
+label_settings = SubResource("LabelSettings_m261m")
+
+[node name="Dialog" type="Control" parent="." unique_id=404701904]
+visible = false
+layout_mode = 3
+anchor_left = 0.05
+anchor_top = 0.78
+anchor_right = 0.95
+anchor_bottom = 0.95
+offset_left = -20.0
+offset_top = -40.0
+offset_right = 20.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Panel" type="Panel" parent="Dialog" unique_id=173312042]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Dialog/Panel" unique_id=965461831]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 2.0
+offset_bottom = 12.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="Label" type="RichTextLabel" parent="Dialog/Panel/MarginContainer" unique_id=780126633]
+custom_minimum_size = Vector2(1, 1)
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("9_3t8tv")
+theme_override_font_sizes/normal_font_size = 70
+text = "Ola, venho hoje lhe apresentar o tutorial do jogo, e coisas que voce deveria saber para jogar, mas antes vamos testar algumas coisas que da pra fazer aqui. Como esses textos que estao aparec."
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Dialog" unique_id=984478737]
+clip_children = 1
+position = Vector2(292.8125, -197.28125)
+scale = Vector2(450.375, 394.23755)
+mesh = SubResource("QuadMesh_6xy8b")
+
+[node name="Sprite2D" type="Sprite2D" parent="Dialog/MeshInstance2D" unique_id=1091138087]
+texture_filter = 1
+position = Vector2(0.013738528, 0.6490535)
+scale = Vector2(0.04919512, 0.051710382)
+texture = ExtResource("11_3t8tv")
+hframes = 4
+frame = 1

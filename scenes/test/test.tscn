@@ -1,0 +1,165 @@
+[gd_scene format=3 uid="uid://wh7r1xmpfkrc"]
+
+[ext_resource type="Script" uid="uid://blklm43ek4pai" path="res://scenes/test/test.gd" id="1_da6vm"]
+[ext_resource type="PackedScene" uid="uid://csxeqgbsw3wik" path="res://scenes/player/player.tscn" id="1_m7npr"]
+[ext_resource type="PackedScene" uid="uid://dasjo2wmy15f2" path="res://scenes/enemy/grenade.tscn" id="2_5unt0"]
+[ext_resource type="Script" uid="uid://b6o3yp3lclnxa" path="res://scenes/projectiles_handler/projectiles.gd" id="3_st4qh"]
+[ext_resource type="PackedScene" uid="uid://mmux4b2sprl1" path="res://scenes/enemy/basic_cop/basic_cop.tscn" id="5_oj4i3"]
+[ext_resource type="Texture2D" uid="uid://d2d6ycnfbjo8v" path="res://assets/own/train.png" id="6_1suh2"]
+[ext_resource type="PackedScene" uid="uid://buesw13old04f" path="res://scenes/people_scaping/people_escaping.tscn" id="6_k6n02"]
+[ext_resource type="PackedScene" uid="uid://81l30mnjhyf3" path="res://scenes/health_kit/health_kit.tscn" id="8_2ns80"]
+[ext_resource type="PackedScene" uid="uid://dvsgqprmk6dy5" path="res://scenes/boss/first boss/boss.tscn" id="8_5unt0"]
+[ext_resource type="PackedScene" uid="uid://dj4n7evuph1fo" path="res://scenes/enemy/projectile.tscn" id="9_saoeg"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_wu1v4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rqssv"]
+size = Vector2(1577, 38)
+
+[node name="Test" type="Node2D" unique_id=1609608435]
+script = ExtResource("1_da6vm")
+
+[node name="Player" parent="." unique_id=1404735622 instance=ExtResource("1_m7npr")]
+position = Vector2(11378, 1441)
+SPEED = 600
+JUMP_VELOCITY = 800
+life = 5.0
+
+[node name="Train" type="Node2D" parent="." unique_id=1569035954]
+position = Vector2(12972, 835)
+scale = Vector2(1.9600098, 1)
+
+[node name="RigidBody2D" type="StaticBody2D" parent="Train" unique_id=591613001]
+position = Vector2(-6618.334, -835)
+scale = Vector2(0.5102015, 1)
+collision_mask = 2
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Train/RigidBody2D" unique_id=1254593189]
+position = Vector2(976, 826.99994)
+scale = Vector2(1565.7501, 36.5)
+mesh = SubResource("QuadMesh_wu1v4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Train/RigidBody2D" unique_id=376867813]
+position = Vector2(977.5, 828)
+shape = SubResource("RectangleShape2D_rqssv")
+
+[node name="RigidBody2D2" type="StaticBody2D" parent="Train" unique_id=1757807280]
+position = Vector2(-5588.747, -839)
+scale = Vector2(0.5102015, 1)
+collision_mask = 2
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Train/RigidBody2D2" unique_id=93154579]
+position = Vector2(976, 826.99994)
+scale = Vector2(1565.7501, 36.5)
+mesh = SubResource("QuadMesh_wu1v4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Train/RigidBody2D2" unique_id=1581838090]
+position = Vector2(977.5, 828)
+shape = SubResource("RectangleShape2D_rqssv")
+
+[node name="RigidBody2D3" type="StaticBody2D" parent="Train" unique_id=1687143588]
+position = Vector2(-4636.201, -847)
+scale = Vector2(0.5102015, 1)
+collision_mask = 2
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Train/RigidBody2D3" unique_id=1111316655]
+position = Vector2(976, 826.99994)
+scale = Vector2(1565.7501, 36.5)
+mesh = SubResource("QuadMesh_wu1v4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Train/RigidBody2D3" unique_id=1093893224]
+position = Vector2(977.5, 828)
+shape = SubResource("RectangleShape2D_rqssv")
+
+[node name="RigidBody2D4" type="StaticBody2D" parent="Train" unique_id=476679151]
+position = Vector2(-3558.1453, -847)
+scale = Vector2(0.5102015, 1)
+collision_mask = 2
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Train/RigidBody2D4" unique_id=606583689]
+position = Vector2(976, 826.99994)
+scale = Vector2(1565.7501, 36.5)
+mesh = SubResource("QuadMesh_wu1v4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Train/RigidBody2D4" unique_id=1202170695]
+position = Vector2(977.5, 828)
+shape = SubResource("RectangleShape2D_rqssv")
+
+[node name="RigidBody2D5" type="StaticBody2D" parent="Train" unique_id=580445176]
+position = Vector2(-2658.15, -847)
+scale = Vector2(0.5102015, 1)
+collision_mask = 2
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Train/RigidBody2D5" unique_id=387205666]
+position = Vector2(976, 826.99994)
+scale = Vector2(1565.7501, 36.5)
+mesh = SubResource("QuadMesh_wu1v4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Train/RigidBody2D5" unique_id=1721691970]
+position = Vector2(977.5, 828)
+shape = SubResource("RectangleShape2D_rqssv")
+
+[node name="RigidBody2D6" type="StaticBody2D" parent="Train" unique_id=706758586]
+position = Vector2(-3610.1858, 8)
+collision_mask = 2
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Train/RigidBody2D6" unique_id=1828384327]
+position = Vector2(976, 826.99994)
+scale = Vector2(1565.7501, 36.5)
+mesh = SubResource("QuadMesh_wu1v4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Train/RigidBody2D6" unique_id=1252045488]
+position = Vector2(977.5, 828)
+shape = SubResource("RectangleShape2D_rqssv")
+
+[node name="RigidBody2D7" type="StaticBody2D" parent="Train" unique_id=1560173677]
+position = Vector2(-1795.3989, 0)
+collision_mask = 2
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Train/RigidBody2D7" unique_id=807720560]
+position = Vector2(976, 826.99994)
+scale = Vector2(1565.7501, 36.5)
+mesh = SubResource("QuadMesh_wu1v4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Train/RigidBody2D7" unique_id=668389425]
+position = Vector2(977.5, 828)
+shape = SubResource("RectangleShape2D_rqssv")
+
+[node name="RigidBody2D8" type="StaticBody2D" parent="Train" unique_id=960648665]
+collision_mask = 2
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Train/RigidBody2D8" unique_id=1450923012]
+position = Vector2(976, 826.99994)
+scale = Vector2(1565.7501, 36.5)
+mesh = SubResource("QuadMesh_wu1v4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Train/RigidBody2D8" unique_id=1849091033]
+position = Vector2(977.5, 828)
+shape = SubResource("RectangleShape2D_rqssv")
+
+[node name="Projectiles" type="Node" parent="." unique_id=879711707]
+script = ExtResource("3_st4qh")
+
+[node name="BasicCop" parent="." unique_id=1992754981 node_paths=PackedStringArray("player") instance=ExtResource("5_oj4i3")]
+position = Vector2(4830, 671)
+player = NodePath("../Player")
+
+[node name="Train2" type="Sprite2D" parent="." unique_id=861116249]
+position = Vector2(2980, 1064)
+scale = Vector2(8.025449, 8.025449)
+texture = ExtResource("6_1suh2")
+
+[node name="PeopleEscaping" parent="Train2" unique_id=1035573659 instance=ExtResource("6_k6n02")]
+position = Vector2(-1.4952393, -8.099228)
+scale = Vector2(0.12460362, 0.12460362)
+
+[node name="HealthKit" parent="." unique_id=2046577418 instance=ExtResource("8_2ns80")]
+position = Vector2(3007, 238)
+
+[node name="Boss" parent="." unique_id=1671956517 node_paths=PackedStringArray("player") instance=ExtResource("8_5unt0")]
+position = Vector2(13498, 1515)
+projectile_scene = ExtResource("9_saoeg")
+grenade_scene = ExtResource("2_5unt0")
+player = NodePath("../Player")
+
+[connection signal="shoot" from="Player" to="Projectiles" method="_on_player_shoot_shotgun"]

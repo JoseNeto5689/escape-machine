@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://3v5yknuy8n0r"]
+
+[ext_resource type="Script" uid="uid://c7xvyfwl21c8d" path="res://scenes/pressure_gauge/pression_gauge.gd" id="1_86bjp"]
+[ext_resource type="Texture2D" uid="uid://djkxqv4d2c0mf" path="res://assets/pressure_gauge/pression_gauge.png" id="1_u5fxr"]
+[ext_resource type="Texture2D" uid="uid://bg0vteynfh02k" path="res://assets/pressure_gauge/needleshort2.png" id="3_7mf7f"]
+[ext_resource type="Texture2D" uid="uid://dj760nh6wwlrr" path="res://assets/pressure_gauge/fire.png" id="4_fa32d"]
+
+[node name="PressionGauge" type="Node2D" unique_id=1030110494]
+script = ExtResource("1_86bjp")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1582132381]
+texture_filter = 4
+texture = ExtResource("1_u5fxr")
+
+[node name="Fire" type="Sprite2D" parent="." unique_id=1330675804]
+texture_filter = 4
+position = Vector2(0, 79)
+scale = Vector2(0.04, 0.04)
+texture = ExtResource("4_fa32d")
+
+[node name="Pivot" type="Node2D" parent="." unique_id=646950231]
+position = Vector2(0, -1)
+rotation = -1.8325957
+
+[node name="NeedleShort" type="Sprite2D" parent="Pivot" unique_id=760374881]
+texture_filter = 2
+position = Vector2(0, -54)
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("3_7mf7f")

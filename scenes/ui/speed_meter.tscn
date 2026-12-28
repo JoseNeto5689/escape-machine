@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://bl366u0tyt6nr"]
+
+[ext_resource type="Texture2D" uid="uid://b868vig6q4wtj" path="res://assets/pxo/speed_meter.png" id="1_4xc15"]
+[ext_resource type="Script" uid="uid://dhpruwq2foab8" path="res://scenes/ui/speed_meter.gd" id="2_abm2h"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p5lq2"]
+atlas = ExtResource("1_4xc15")
+region = Rect2(288, 0, 48, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_30o4g"]
+atlas = ExtResource("1_4xc15")
+region = Rect2(240, 0, 48, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pwoqx"]
+atlas = ExtResource("1_4xc15")
+region = Rect2(192, 0, 48, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oglju"]
+atlas = ExtResource("1_4xc15")
+region = Rect2(144, 0, 48, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jadue"]
+atlas = ExtResource("1_4xc15")
+region = Rect2(96, 0, 48, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fjsou"]
+atlas = ExtResource("1_4xc15")
+region = Rect2(48, 0, 48, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sra1o"]
+atlas = ExtResource("1_4xc15")
+region = Rect2(0, 0, 48, 20)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_s0ak5"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p5lq2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_30o4g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pwoqx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oglju")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jadue")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fjsou")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sra1o")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="SpeedMeter" type="AnimatedSprite2D" unique_id=1399723089]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_s0ak5")
+frame = 6
+script = ExtResource("2_abm2h")
