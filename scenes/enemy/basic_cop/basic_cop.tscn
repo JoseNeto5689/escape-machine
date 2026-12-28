@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://mmux4b2sprl1"]
+
+[ext_resource type="Script" uid="uid://doc66uvqepqoy" path="res://scenes/enemy/basic_cop/basic_cop.gd" id="1_4a83h"]
+[ext_resource type="Script" uid="uid://ctynoi6nhw88s" path="res://scenes/enemy/basic_cop/follow.gd" id="2_40wdo"]
+[ext_resource type="PackedScene" uid="uid://dj4n7evuph1fo" path="res://scenes/enemy/projectile.tscn" id="2_gl05p"]
+[ext_resource type="Script" uid="uid://dsvnupgmmluvv" path="res://scenes/states/state_machine.gd" id="2_tjssy"]
+[ext_resource type="SpriteFrames" uid="uid://b3wqexq73whha" path="res://assets/resources/cop.tres" id="3_8iynr"]
+[ext_resource type="Script" uid="uid://elg26ut040p6" path="res://scenes/enemy/basic_cop/attack.gd" id="3_tjssy"]
+[ext_resource type="Script" uid="uid://4hu32ah2dn1l" path="res://scenes/enemy/basic_cop/wandering.gd" id="7_nqmm4"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_883im"]
+radius = 23.5
+height = 123.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tjssy"]
+size = Vector2(323, 34)
+
+[node name="BasicCop" type="CharacterBody2D" unique_id=1992754981]
+scale = Vector2(2, 2)
+collision_layer = 4
+collision_mask = 5
+script = ExtResource("1_4a83h")
+JUMP_VELOCITY = 400
+SPEED = 100
+life = 3
+projectile_scene = ExtResource("2_gl05p")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1831405228]
+shape = SubResource("CapsuleShape2D_883im")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=901210015]
+texture_filter = 1
+position = Vector2(2, 2)
+scale = Vector2(4, 4)
+sprite_frames = ExtResource("3_8iynr")
+animation = &"walking_gun"
+autoplay = "idle"
+
+[node name="RayCast2D" type="RayCast2D" parent="." unique_id=1710591202]
+position = Vector2(77, 0)
+target_position = Vector2(0, 68)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=2096683772]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=2002693425]
+shape = SubResource("RectangleShape2D_tjssy")
+
+[node name="StateMachine" type="Node" parent="." unique_id=897296408 node_paths=PackedStringArray("initial_state")]
+script = ExtResource("2_tjssy")
+initial_state = NodePath("Wandering")
+
+[node name="Follow" type="Node" parent="StateMachine" unique_id=1690736263 node_paths=PackedStringArray("enemy")]
+script = ExtResource("2_40wdo")
+distance_to_follow = 2000
+enemy = NodePath("../..")
+
+[node name="Attack" type="Node" parent="StateMachine" unique_id=1555959953 node_paths=PackedStringArray("enemy")]
+script = ExtResource("3_tjssy")
+enemy = NodePath("../..")
+
+[node name="Timer" type="Timer" parent="StateMachine/Attack" unique_id=439854561]
+
+[node name="Wandering" type="Node" parent="StateMachine" unique_id=121171604 node_paths=PackedStringArray("enemy")]
+script = ExtResource("7_nqmm4")
+enemy = NodePath("../..")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]
+[connection signal="timeout" from="StateMachine/Attack/Timer" to="StateMachine/Attack" method="_on_timer_timeout"]

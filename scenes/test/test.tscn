@@ -6,9 +6,9 @@
 [ext_resource type="Script" uid="uid://b6o3yp3lclnxa" path="res://scenes/projectiles_handler/projectiles.gd" id="3_st4qh"]
 [ext_resource type="PackedScene" uid="uid://mmux4b2sprl1" path="res://scenes/enemy/basic_cop/basic_cop.tscn" id="5_oj4i3"]
 [ext_resource type="Texture2D" uid="uid://d2d6ycnfbjo8v" path="res://assets/own/train.png" id="6_1suh2"]
-[ext_resource type="PackedScene" uid="uid://buesw13old04f" path="res://scenes/people_scaping/people_escaping.tscn" id="6_k6n02"]
+[ext_resource type="PackedScene" uid="uid://buesw13old04f" path="res://scenes/people_escaping/people_escaping.tscn" id="6_k6n02"]
 [ext_resource type="PackedScene" uid="uid://81l30mnjhyf3" path="res://scenes/health_kit/health_kit.tscn" id="8_2ns80"]
-[ext_resource type="PackedScene" uid="uid://dvsgqprmk6dy5" path="res://scenes/boss/first boss/boss.tscn" id="8_5unt0"]
+[ext_resource type="PackedScene" uid="uid://dvsgqprmk6dy5" path="res://scenes/bosses/first boss/boss.tscn" id="8_5unt0"]
 [ext_resource type="PackedScene" uid="uid://dj4n7evuph1fo" path="res://scenes/enemy/projectile.tscn" id="9_saoeg"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_wu1v4"]

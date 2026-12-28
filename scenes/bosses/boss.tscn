@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://cxet7kdhtfium"]
+
+[ext_resource type="Script" uid="uid://hbo75h0y3a6p" path="res://scenes/bosses/boss.gd" id="1_dgf3a"]
+[ext_resource type="PackedScene" uid="uid://dj4n7evuph1fo" path="res://scenes/enemy/projectile.tscn" id="2_8ftqf"]
+[ext_resource type="Texture2D" uid="uid://dpl0857eg68h2" path="res://assets/helicopter/helicopter_1.png" id="3_2mupd"]
+[ext_resource type="Texture2D" uid="uid://xibn151u2wse" path="res://assets/helicopter/helicopter_2.png" id="4_p4gry"]
+[ext_resource type="Texture2D" uid="uid://ccpqf43vus16w" path="res://assets/helicopter/helicopter_3.png" id="5_xsifj"]
+[ext_resource type="Texture2D" uid="uid://dcan0a3ml3b3h" path="res://assets/helicopter/helicopter_4.png" id="6_5bqv2"]
+[ext_resource type="Texture2D" uid="uid://baxtyssks4aum" path="res://assets/helicopter/helicopter_5.png" id="7_jghey"]
+[ext_resource type="Texture2D" uid="uid://6rva8fodbne1" path="res://assets/helicopter/helicopter_6.png" id="8_wxk8e"]
+[ext_resource type="Texture2D" uid="uid://bwgdmroqqcmpq" path="res://assets/helicopter/helicopter_7.png" id="9_r432h"]
+[ext_resource type="Texture2D" uid="uid://84veimu52v0" path="res://assets/helicopter/helicopter_8.png" id="10_tdkbu"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_rrgoe"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_2mupd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_p4gry")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_xsifj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_5bqv2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_jghey")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_wxk8e")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_r432h")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_tdkbu")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 24.0
+}]
+
+[node name="Boss" type="StaticBody2D" unique_id=1910195492]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("1_dgf3a")
+life = 10
+projectile_scene = ExtResource("2_8ftqf")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=2055146411]
+polygon = PackedVector2Array(-14, 6, -6, 22, 13, 35, 17, 44, 61, 53, 69, 48, 74, 30, 40, -13, 12, -19, -12, -14, -69, -36, -71, -14, -60, -15)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1354799491]
+texture_filter = 1
+rotation = 0.1850049
+scale = Vector2(2.5, 2.5)
+sprite_frames = SubResource("SpriteFrames_rrgoe")
+autoplay = "default"
+frame_progress = 0.49315643
+
+[node name="ShootPoint" type="Marker2D" parent="." unique_id=1655987363]
+position = Vector2(0, 40)
+
+[node name="CopSpawn_1" type="Marker2D" parent="." unique_id=534483239]
+position = Vector2(101, 40)
+
+[node name="CopSpawn_2" type="Marker2D" parent="." unique_id=1390206760]
+position = Vector2(-110, 40)
+
+[node name="Timer" type="Timer" parent="." unique_id=1993342670]
+wait_time = 0.2
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

@@ -1,0 +1,265 @@
+[gd_scene format=3 uid="uid://dvsgqprmk6dy5"]
+
+[ext_resource type="Script" uid="uid://bxtlkrjpoes87" path="res://scenes/bosses/first boss/boss.gd" id="1_dqfti"]
+[ext_resource type="Texture2D" uid="uid://bfc45rk8xwf2m" path="res://assets/own/thief_idle.png" id="2_ir8tu"]
+[ext_resource type="Texture2D" uid="uid://bjoxcl3xit2nj" path="res://assets/pxo/danger_sign/WarningSign01.png" id="3_kdqsu"]
+[ext_resource type="Texture2D" uid="uid://00t8m5lsuute" path="res://assets/pxo/danger_sign/WarningSign02.png" id="4_qv7va"]
+[ext_resource type="Texture2D" uid="uid://bsguyo6h721hb" path="res://assets/pxo/danger_sign/WarningSign03.png" id="5_lum2j"]
+[ext_resource type="Texture2D" uid="uid://dltmtxr58g4wc" path="res://assets/pxo/danger_sign/WarningSign04.png" id="6_4b8gb"]
+[ext_resource type="Texture2D" uid="uid://dm4kbfx0s0kox" path="res://assets/pxo/danger_sign/WarningSign05.png" id="7_i42wm"]
+[ext_resource type="Texture2D" uid="uid://bmrcsp5dd10ou" path="res://assets/pxo/danger_sign/WarningSign06.png" id="8_gjgef"]
+[ext_resource type="Texture2D" uid="uid://bdtxynlmed8wi" path="res://assets/pxo/danger_sign/WarningSign07.png" id="9_dxj34"]
+[ext_resource type="Texture2D" uid="uid://cqc4rf4rt2mdt" path="res://assets/pxo/danger_sign/WarningSign08.png" id="10_q0ayg"]
+[ext_resource type="Texture2D" uid="uid://ch0mduvkjjtov" path="res://assets/pxo/danger_sign/WarningSign09.png" id="11_002jm"]
+[ext_resource type="Script" uid="uid://8swwdrdb7anx" path="res://scenes/bosses/first boss/warning_sign.gd" id="12_qv7va"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fhdwy"]
+atlas = ExtResource("2_ir8tu")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_procm"]
+atlas = ExtResource("2_ir8tu")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_laixm"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fhdwy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_procm")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 3.0
+}]
+
+[sub_resource type="QuadMesh" id="QuadMesh_pevrr"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_lwgnu"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_kdqsu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_qv7va")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_lum2j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_4b8gb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_i42wm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_gjgef")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_dxj34")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_q0ayg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_002jm")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 7.0
+}]
+
+[node name="Boss" type="Node2D" unique_id=1671956517]
+script = ExtResource("1_dqfti")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=267088686]
+texture_filter = 1
+scale = Vector2(8, 8)
+sprite_frames = SubResource("SpriteFrames_laixm")
+autoplay = "default"
+flip_h = true
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=269681008]
+visible = false
+position = Vector2(-2091, -533)
+scale = Vector2(2745.9998, 1191)
+mesh = SubResource("QuadMesh_pevrr")
+
+[node name="Timer" type="Timer" parent="." unique_id=1051944132]
+wait_time = 4.0
+autostart = true
+
+[node name="GrenadeSpawn" type="Node2D" parent="." unique_id=1874023268]
+
+[node name="Marker2D" type="Marker2D" parent="GrenadeSpawn" unique_id=123542315]
+position = Vector2(-3402, -1116)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="GrenadeSpawn/Marker2D" unique_id=1308200509]
+visible = false
+texture_filter = 1
+position = Vector2(0, 223)
+scale = Vector2(4, 4)
+sprite_frames = SubResource("SpriteFrames_lwgnu")
+autoplay = "default"
+script = ExtResource("12_qv7va")
+
+[node name="Marker2D2" type="Marker2D" parent="GrenadeSpawn" unique_id=112955478]
+position = Vector2(-3202, -1116)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="GrenadeSpawn/Marker2D2" unique_id=82209936]
+visible = false
+texture_filter = 1
+position = Vector2(0, 223)
+scale = Vector2(4, 4)
+sprite_frames = SubResource("SpriteFrames_lwgnu")
+autoplay = "default"
+script = ExtResource("12_qv7va")
+
+[node name="Marker2D3" type="Marker2D" parent="GrenadeSpawn" unique_id=1998312662]
+position = Vector2(-3002, -1116)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="GrenadeSpawn/Marker2D3" unique_id=1698194210]
+visible = false
+texture_filter = 1
+position = Vector2(0, 223)
+scale = Vector2(4, 4)
+sprite_frames = SubResource("SpriteFrames_lwgnu")
+autoplay = "default"
+script = ExtResource("12_qv7va")
+
+[node name="Marker2D4" type="Marker2D" parent="GrenadeSpawn" unique_id=1937408440]
+position = Vector2(-2802, -1116)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="GrenadeSpawn/Marker2D4" unique_id=709884943]
+visible = false
+texture_filter = 1
+position = Vector2(0, 223)
+scale = Vector2(4, 4)
+sprite_frames = SubResource("SpriteFrames_lwgnu")
+autoplay = "default"
+script = ExtResource("12_qv7va")
+
+[node name="Marker2D5" type="Marker2D" parent="GrenadeSpawn" unique_id=255887700]
+position = Vector2(-2602, -1116)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="GrenadeSpawn/Marker2D5" unique_id=1728204130]
+visible = false
+texture_filter = 1
+position = Vector2(0, 223)
+scale = Vector2(4, 4)
+sprite_frames = SubResource("SpriteFrames_lwgnu")
+autoplay = "default"
+script = ExtResource("12_qv7va")
+
+[node name="Marker2D6" type="Marker2D" parent="GrenadeSpawn" unique_id=207153830]
+position = Vector2(-2402, -1116)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="GrenadeSpawn/Marker2D6" unique_id=2078529152]
+visible = false
+texture_filter = 1
+position = Vector2(0, 223)
+scale = Vector2(4, 4)
+sprite_frames = SubResource("SpriteFrames_lwgnu")
+autoplay = "default"
+script = ExtResource("12_qv7va")
+
+[node name="Marker2D8" type="Marker2D" parent="GrenadeSpawn" unique_id=945795289]
+position = Vector2(-2202, -1117)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="GrenadeSpawn/Marker2D8" unique_id=357236338]
+visible = false
+texture_filter = 1
+position = Vector2(0, 223)
+scale = Vector2(4, 4)
+sprite_frames = SubResource("SpriteFrames_lwgnu")
+autoplay = "default"
+script = ExtResource("12_qv7va")
+
+[node name="Marker2D9" type="Marker2D" parent="GrenadeSpawn" unique_id=1649940962]
+position = Vector2(-2002, -1117)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="GrenadeSpawn/Marker2D9" unique_id=1051181967]
+visible = false
+texture_filter = 1
+position = Vector2(0, 223)
+scale = Vector2(4, 4)
+sprite_frames = SubResource("SpriteFrames_lwgnu")
+autoplay = "default"
+script = ExtResource("12_qv7va")
+
+[node name="Marker2D10" type="Marker2D" parent="GrenadeSpawn" unique_id=1454910834]
+position = Vector2(-1802, -1117)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="GrenadeSpawn/Marker2D10" unique_id=980588987]
+visible = false
+texture_filter = 1
+position = Vector2(0, 223)
+scale = Vector2(4, 4)
+sprite_frames = SubResource("SpriteFrames_lwgnu")
+autoplay = "default"
+script = ExtResource("12_qv7va")
+
+[node name="Marker2D11" type="Marker2D" parent="GrenadeSpawn" unique_id=1156067341]
+position = Vector2(-1602, -1117)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="GrenadeSpawn/Marker2D11" unique_id=118495146]
+visible = false
+texture_filter = 1
+position = Vector2(0, 223)
+scale = Vector2(4, 4)
+sprite_frames = SubResource("SpriteFrames_lwgnu")
+autoplay = "default"
+script = ExtResource("12_qv7va")
+
+[node name="Marker2D12" type="Marker2D" parent="GrenadeSpawn" unique_id=1529781210]
+position = Vector2(-1402, -1117)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="GrenadeSpawn/Marker2D12" unique_id=1555218756]
+visible = false
+texture_filter = 1
+position = Vector2(0, 223)
+scale = Vector2(4, 4)
+sprite_frames = SubResource("SpriteFrames_lwgnu")
+autoplay = "default"
+script = ExtResource("12_qv7va")
+
+[node name="Marker2D14" type="Marker2D" parent="GrenadeSpawn" unique_id=1287790139]
+position = Vector2(-1203, -1117)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="GrenadeSpawn/Marker2D14" unique_id=1863840396]
+visible = false
+texture_filter = 1
+position = Vector2(0, 223)
+scale = Vector2(4, 4)
+sprite_frames = SubResource("SpriteFrames_lwgnu")
+autoplay = "default"
+script = ExtResource("12_qv7va")
+
+[node name="Marker2D15" type="Marker2D" parent="GrenadeSpawn" unique_id=952191378]
+position = Vector2(-1003, -1117)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="GrenadeSpawn/Marker2D15" unique_id=1552611827]
+visible = false
+texture_filter = 1
+position = Vector2(0, 223)
+scale = Vector2(4, 4)
+sprite_frames = SubResource("SpriteFrames_lwgnu")
+autoplay = "default"
+script = ExtResource("12_qv7va")
+
+[node name="Marker2D17" type="Marker2D" parent="GrenadeSpawn" unique_id=674127723]
+position = Vector2(-802, -1117)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="GrenadeSpawn/Marker2D17" unique_id=1768600364]
+visible = false
+texture_filter = 1
+position = Vector2(0, 223)
+scale = Vector2(4, 4)
+sprite_frames = SubResource("SpriteFrames_lwgnu")
+autoplay = "default"
+script = ExtResource("12_qv7va")
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

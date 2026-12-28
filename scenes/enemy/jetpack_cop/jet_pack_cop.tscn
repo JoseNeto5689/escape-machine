@@ -1,0 +1,108 @@
+[gd_scene format=3 uid="uid://d4bfa3l7bi145"]
+
+[ext_resource type="SpriteFrames" uid="uid://b3wqexq73whha" path="res://assets/resources/cop.tres" id="1_nfuor"]
+[ext_resource type="Script" uid="uid://bpq8xd1s7nkcl" path="res://scenes/enemy/jetpack_cop/jet_pack_cop.gd" id="1_t4ypi"]
+[ext_resource type="PackedScene" uid="uid://dj4n7evuph1fo" path="res://scenes/enemy/projectile.tscn" id="2_d8ix1"]
+[ext_resource type="Script" uid="uid://dsvnupgmmluvv" path="res://scenes/states/state_machine.gd" id="3_7ietq"]
+[ext_resource type="Texture2D" uid="uid://bfwr52742mpiw" path="res://assets/pxo/jetpack.png" id="3_p5p1n"]
+[ext_resource type="Script" uid="uid://kl5p15mmjgck" path="res://scenes/enemy/jetpack_cop/flying.gd" id="4_hvogh"]
+[ext_resource type="Script" uid="uid://c7e3dwgwsoey5" path="res://scenes/enemy/jetpack_cop/follow.gd" id="5_hr3hm"]
+[ext_resource type="Script" uid="uid://dbx8a1c35mp7n" path="res://scenes/enemy/jetpack_cop/attack.gd" id="6_lhbta"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_t4ypi"]
+size = Vector2(160, 51.5)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_7ietq"]
+radius = 6.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_no2rg"]
+atlas = ExtResource("3_p5p1n")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5mdha"]
+atlas = ExtResource("3_p5p1n")
+region = Rect2(24, 0, 24, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_gw3co"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_no2rg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5mdha")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hr3hm"]
+size = Vector2(323, 34)
+
+[node name="JetPackCop" type="CharacterBody2D" unique_id=1980119853]
+collision_layer = 4
+collision_mask = 5
+motion_mode = 1
+script = ExtResource("1_t4ypi")
+SPEED = 100.0
+life = 3
+projectile_scene = ExtResource("2_d8ix1")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=153888752]
+position = Vector2(99, 189)
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=676037805]
+shape = SubResource("RectangleShape2D_t4ypi")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=287381413]
+shape = SubResource("CapsuleShape2D_7ietq")
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="." unique_id=1270269274]
+texture_filter = 1
+position = Vector2(-7, 6)
+sprite_frames = SubResource("SpriteFrames_gw3co")
+autoplay = "default"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1319720795]
+texture_filter = 1
+position = Vector2(2, 2)
+sprite_frames = ExtResource("1_nfuor")
+autoplay = "default"
+
+[node name="RayCast2D" type="RayCast2D" parent="." unique_id=386649406]
+position = Vector2(22, 0)
+target_position = Vector2(0, 16)
+
+[node name="Area2D2" type="Area2D" parent="." unique_id=572782275]
+collision_layer = 0
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D2" unique_id=1184639949]
+shape = SubResource("RectangleShape2D_hr3hm")
+
+[node name="StateMachine" type="Node" parent="." unique_id=1526728160 node_paths=PackedStringArray("initial_state")]
+script = ExtResource("3_7ietq")
+initial_state = NodePath("Flying")
+
+[node name="Flying" type="Node" parent="StateMachine" unique_id=591219716 node_paths=PackedStringArray("enemy")]
+script = ExtResource("4_hvogh")
+enemy = NodePath("../..")
+
+[node name="Follow" type="Node" parent="StateMachine" unique_id=74002972 node_paths=PackedStringArray("enemy")]
+script = ExtResource("5_hr3hm")
+enemy = NodePath("../..")
+
+[node name="Attack" type="Node" parent="StateMachine" unique_id=1364967815 node_paths=PackedStringArray("enemy")]
+script = ExtResource("6_lhbta")
+enemy = NodePath("../..")
+
+[node name="Timer" type="Timer" parent="StateMachine/Attack" unique_id=725275446]
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]
+[connection signal="body_entered" from="Area2D2" to="." method="_on_area_2d_2_body_entered"]
+[connection signal="body_exited" from="Area2D2" to="." method="_on_area_2d_2_body_exited"]
+[connection signal="timeout" from="StateMachine/Attack/Timer" to="StateMachine/Attack" method="_on_timer_timeout"]
