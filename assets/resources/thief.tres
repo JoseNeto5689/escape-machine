@@ -1,0 +1,113 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://bs6o5sl45ryaa"]
+
+[ext_resource type="Texture2D" uid="uid://bfc45rk8xwf2m" path="res://assets/own/thief_idle.png" id="1_1a4kg"]
+[ext_resource type="Texture2D" uid="uid://vjxya44fi6f8" path="res://assets/own/thief_walking.png" id="2_xbilh"]
+[ext_resource type="Texture2D" uid="uid://leidcrccd75u" path="res://assets/pxo/Thief_Gun.png" id="2_ydh3d"]
+[ext_resource type="Texture2D" uid="uid://bdl6qtgv0iya" path="res://assets/pxo/Thief_Walking_Gun.png" id="3_8c4cw"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qek5x"]
+atlas = ExtResource("1_1a4kg")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5gtgg"]
+atlas = ExtResource("1_1a4kg")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_arakl"]
+atlas = ExtResource("2_ydh3d")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t8x7y"]
+atlas = ExtResource("2_ydh3d")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lvxji"]
+atlas = ExtResource("2_xbilh")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p47bc"]
+atlas = ExtResource("2_xbilh")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_75vfm"]
+atlas = ExtResource("2_xbilh")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0owmy"]
+atlas = ExtResource("2_xbilh")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ydh3d"]
+atlas = ExtResource("3_8c4cw")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4ohq3"]
+atlas = ExtResource("3_8c4cw")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ab888"]
+atlas = ExtResource("3_8c4cw")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rmon2"]
+atlas = ExtResource("3_8c4cw")
+region = Rect2(96, 0, 32, 32)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qek5x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5gtgg")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_arakl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t8x7y")
+}],
+"loop": true,
+"name": &"idle_gun",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lvxji")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p47bc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_75vfm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0owmy")
+}],
+"loop": true,
+"name": &"walking",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ydh3d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4ohq3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ab888")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rmon2")
+}],
+"loop": true,
+"name": &"walking_gun",
+"speed": 5.0
+}]
