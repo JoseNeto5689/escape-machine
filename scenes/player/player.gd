@@ -24,7 +24,7 @@ extends CharacterBody2D
 @onready var jump_cooldown := $JumpTimer
 @onready var gun_sprite := $GunPivot/Sprite2D
 
-signal shoot(direction: Vector2, spawn: Vector2, projectile: PackedScene)
+signal shoot(direction: Vector2, weapon_name: String,spawn: Vector2, projectile: PackedScene)
 signal interact(player: Node2D, pressed: bool)
 signal died
 
@@ -38,7 +38,7 @@ var is_dashing = false
 var dash_direction := 1.0
 var max_life : float = 0
 
-var weapons = ["shotgun", "rifle"]
+var weapons = ["shotgun", "rifle", "knife"]
 var current_weapon_index := 0
 
 
@@ -70,8 +70,14 @@ func _unhandled_input(event: InputEvent) -> void:
 
 		var mouse_position = get_global_mouse_position()
 		var direction = $GunPivot/Marker2D.global_position.direction_to(mouse_position).normalized()
-
-		shoot.emit(direction, $GunPivot/Marker2D.global_position, projectile_scene)
+		
+		if weapons[current_weapon_index] == "knife":
+			$KnifeAttack.show()
+			$KnifeAttack.play("default")
+			await get_tree().create_timer(1).timeout
+			$KnifeAttack.hide()
+		
+		shoot.emit(direction, weapons[current_weapon_index],$GunPivot/Marker2D.global_position, projectile_scene)
 
 		if global_position.direction_to(get_global_mouse_position()).x < 0:
 			change_animation(-1)
@@ -174,9 +180,13 @@ func change_weapon(direction: int):
 	var weapon = weapons[current_weapon_index]
 	hud.change_weapon_sprite(weapon)
 	if weapon == "rifle":
+		gun_sprite.show()
 		gun_sprite.texture = rifle_sprite
 	elif weapon == "shotgun":
+		gun_sprite.show()
 		gun_sprite.texture = shotgun_sprite
+	elif weapon == "knife":
+		gun_sprite.hide()
 
 func jump():
 	velocity.y = -JUMP_VELOCITY
@@ -188,10 +198,13 @@ func change_animation(direction : float):
 	elif direction > 0:
 		animation.play("walking")
 		animation.flip_h = false
+		$KnifeAttack.flip_h = false
+		$KnifeAttack.position.x = 57
 	elif direction < 0:
 		animation.play("walking")
 		animation.flip_h = true
-
+		$KnifeAttack.flip_h = true
+		$KnifeAttack.position.x = -57
 
 func get_charcoal():
 	has_charcoal = true

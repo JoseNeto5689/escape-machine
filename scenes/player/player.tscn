@@ -8,12 +8,91 @@
 [ext_resource type="Texture2D" uid="uid://curj1vhpbdah1" path="res://assets/guns/Ranitayas Guns Pack (16+ pixelart guns)/AssaultRifles/7Assoultrifle07.png" id="5_h17s1"]
 [ext_resource type="Script" uid="uid://bg0lk531yqnpl" path="res://scenes/player/gun_pivot.gd" id="7_5gtgg"]
 [ext_resource type="Texture2D" uid="uid://3oab5nk4ebpu" path="res://assets/guns/Ranitayas Guns Pack (16+ pixelart guns)/Shotguns/2Shotgun02.png" id="8_5gtgg"]
+[ext_resource type="Texture2D" uid="uid://dwqsjfnc1ttv6" path="res://assets/slash/slash.png" id="11_je7p5"]
 [ext_resource type="AudioStream" uid="uid://b5j4mhbayyylw" path="res://assets/music/laser.wav" id="12_fm80t"]
+[ext_resource type="Script" uid="uid://wwhrq77eq7ni" path="res://scenes/player/knife_attack.gd" id="12_gx1jg"]
 [ext_resource type="AudioStream" uid="uid://cp60fai2022ks" path="res://assets/music/Hit_02.wav" id="13_gx1jg"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_x7p2l"]
 radius = 22.0
 height = 114.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fm80t"]
+atlas = ExtResource("11_je7p5")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gx1jg"]
+atlas = ExtResource("11_je7p5")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ugbui"]
+atlas = ExtResource("11_je7p5")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fcs02"]
+atlas = ExtResource("11_je7p5")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_myrg7"]
+atlas = ExtResource("11_je7p5")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kvlxm"]
+atlas = ExtResource("11_je7p5")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uf5tr"]
+atlas = ExtResource("11_je7p5")
+region = Rect2(384, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lgqa7"]
+atlas = ExtResource("11_je7p5")
+region = Rect2(448, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8ydkj"]
+atlas = ExtResource("11_je7p5")
+region = Rect2(512, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3j4b4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fm80t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gx1jg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ugbui")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fcs02")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_myrg7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kvlxm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uf5tr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lgqa7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8ydkj")
+}, {
+"duration": 1.0,
+"texture": null
+}],
+"loop": 0,
+"name": &"default",
+"speed": 30.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gx1jg"]
+size = Vector2(18.750002, 37.500008)
 
 [node name="Player" type="CharacterBody2D" unique_id=1404735622]
 scale = Vector2(2, 2)
@@ -81,6 +160,26 @@ one_shot = true
 
 [node name="HUD" parent="." unique_id=877141697 instance=ExtResource("5_0owmy")]
 
+[node name="KnifeAttack" type="AnimatedSprite2D" parent="." unique_id=1357461851]
+visible = false
+texture_filter = 1
+position = Vector2(57, 0)
+scale = Vector2(1.5, 1.5)
+sprite_frames = SubResource("SpriteFrames_3j4b4")
+autoplay = "default"
+frame = 4
+script = ExtResource("12_gx1jg")
+
+[node name="Area2D" type="Area2D" parent="KnifeAttack" unique_id=1883909471]
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="KnifeAttack/Area2D" unique_id=1981260875]
+position = Vector2(-1.3392868, -0.53571385)
+scale = Vector2(0.99999964, 0.99999964)
+shape = SubResource("RectangleShape2D_gx1jg")
+
 [connection signal="timeout" from="JumpTimer" to="." method="_on_jump_timer_timeout"]
 [connection signal="timeout" from="BulletCoolDown" to="." method="_on_bullet_cool_down_timeout"]
 [connection signal="timeout" from="GrenadeCoolDown" to="." method="_on_grenade_cool_down_timeout"]
+[connection signal="body_entered" from="KnifeAttack/Area2D" to="KnifeAttack" method="_on_area_2d_body_entered"]

@@ -20,7 +20,7 @@ size = Vector2(1577, 38)
 script = ExtResource("1_da6vm")
 
 [node name="Player" parent="." unique_id=1404735622 instance=ExtResource("1_m7npr")]
-position = Vector2(11378, 1441)
+position = Vector2(5458, 545)
 SPEED = 600
 JUMP_VELOCITY = 800
 life = 5.0
@@ -162,4 +162,4 @@ projectile_scene = ExtResource("9_saoeg")
 grenade_scene = ExtResource("2_5unt0")
 player = NodePath("../Player")
 
-[connection signal="shoot" from="Player" to="Projectiles" method="_on_player_shoot_shotgun"]
+[connection signal="shoot" from="Player" to="Projectiles" method="_on_player_shoot"]

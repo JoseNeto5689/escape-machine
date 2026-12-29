@@ -1,0 +1,270 @@
+[gd_scene format=3 uid="uid://dyohrrch88rr2"]
+
+[ext_resource type="Script" uid="uid://tti66h81q0cq" path="res://main_old.gd" id="1_lhrh7"]
+[ext_resource type="PackedScene" uid="uid://dvg85arnvb3k7" path="res://scenes/train_speed/train_speed.tscn" id="2_cqn38"]
+[ext_resource type="Script" uid="uid://b6o3yp3lclnxa" path="res://scenes/projectiles_handler/projectiles.gd" id="3_6n0rl"]
+[ext_resource type="PackedScene" uid="uid://bpbcg4rkc2ppc" path="res://scenes/parallax/background.tscn" id="4_lkfbr"]
+[ext_resource type="Texture2D" uid="uid://duv5vs3xk2cbh" path="res://assets/own/Train v2.png" id="5_8sb48"]
+[ext_resource type="PackedScene" uid="uid://bas7dj6up8fsy" path="res://scenes/train_whistle/train_whistle.tscn" id="6_hg3hn"]
+[ext_resource type="PackedScene" uid="uid://b6p88faywb35g" path="res://scenes/boiler/boiler.tscn" id="7_odow8"]
+[ext_resource type="PackedScene" uid="uid://dl507viyriikt" path="res://scenes/train_connection/train_connection.tscn" id="8_prv4i"]
+[ext_resource type="PackedScene" uid="uid://bebrwx60vyuww" path="res://scenes/wagon/wagon.tscn" id="9_pvtww"]
+[ext_resource type="PackedScene" uid="uid://fmj5wi0437p6" path="res://scenes/charcoal_wagon/charcoal_wagon.tscn" id="10_offpl"]
+[ext_resource type="Texture2D" uid="uid://brpfudosxfcif" path="res://assets/own/wind.png" id="11_r8qeu"]
+[ext_resource type="Texture2D" uid="uid://jyoha1rcrill" path="res://assets/parallax/5.png" id="12_vs6n3"]
+[ext_resource type="PackedScene" uid="uid://csxeqgbsw3wik" path="res://scenes/player/player.tscn" id="13_v8p4b"]
+[ext_resource type="AudioStream" uid="uid://ch3rqn4oabypt" path="res://assets/music/lassolady.ogg" id="14_k5t1m"]
+[ext_resource type="PackedScene" uid="uid://cxet7kdhtfium" path="res://scenes/boss/boss.tscn" id="15_ybsl8"]
+[ext_resource type="PackedScene" uid="uid://mmux4b2sprl1" path="res://scenes/enemy/basic_cop/basic_cop.tscn" id="16_7ywp6"]
+[ext_resource type="PackedScene" uid="uid://bpfrl5e0bps8l" path="res://scenes/enemy_spawn/enemy_spawn.tscn" id="17_eiske"]
+[ext_resource type="PackedScene" uid="uid://ch7sg4makm0mq" path="res://scenes/locomotive_utils/charcoal/charcoal.tscn" id="18_0mfkg"]
+[ext_resource type="Texture2D" uid="uid://bs7bmb18pqnqp" path="res://assets/pxo/Rock Pile 12 - WHITE - small.PNG" id="19_0a8xp"]
+[ext_resource type="PackedScene" uid="uid://b8x7x5efsobxr" path="res://scenes/ammunition_drop/ammunition.tscn" id="20_2e6qs"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_272bh"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(1, 400, 1)
+gravity = Vector3(-100, 0, 0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_efxa6"]
+size = Vector2(440, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dg77c"]
+size = Vector2(34.5, 179)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2cqfq"]
+size = Vector2(862, 153)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yaehf"]
+size = Vector2(872, 146)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_074og"]
+size = Vector2(883, 161)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cegan"]
+size = Vector2(7383, 78)
+
+[node name="Game" type="Node2D" unique_id=1610997106]
+script = ExtResource("1_lhrh7")
+metadata/_edit_lock_ = true
+
+[node name="TrainSpeed" parent="." unique_id=1843283275 instance=ExtResource("2_cqn38")]
+velocity_decay = 0
+
+[node name="Projectiles" type="Node" parent="." unique_id=1188226649]
+script = ExtResource("3_6n0rl")
+
+[node name="Background" parent="." unique_id=1742433582 instance=ExtResource("4_lkfbr")]
+
+[node name="TrainV2" type="Sprite2D" parent="." unique_id=3220914]
+texture_filter = 1
+position = Vector2(397, 259)
+scale = Vector2(4, 4)
+texture = ExtResource("5_8sb48")
+
+[node name="Whistle" parent="." unique_id=53195114 node_paths=PackedStringArray("train_speed") instance=ExtResource("6_hg3hn")]
+position = Vector2(113, 250)
+train_speed = NodePath("../TrainSpeed")
+
+[node name="Boiler" parent="." unique_id=192945209 node_paths=PackedStringArray("train_speed") instance=ExtResource("7_odow8")]
+position = Vector2(308, 231)
+train_speed = NodePath("../TrainSpeed")
+charcoal_speed_value = 250
+
+[node name="TrainConnection2" parent="." unique_id=646043716 node_paths=PackedStringArray("platform") instance=ExtResource("8_prv4i")]
+z_index = 1
+position = Vector2(-3084, 242)
+platform = NodePath("../Wagon3")
+
+[node name="TrainConnection3" parent="." unique_id=166140628 node_paths=PackedStringArray("platform", "connected_plataform") instance=ExtResource("8_prv4i")]
+z_index = 1
+position = Vector2(-1865, 314)
+platform = NodePath("../Wagon2")
+connected_plataform = NodePath("../Wagon3")
+
+[node name="TrainConnection4" parent="." unique_id=2077080016 node_paths=PackedStringArray("platform", "connected_plataform") instance=ExtResource("8_prv4i")]
+z_index = 1
+position = Vector2(-1064, 254)
+platform = NodePath("../Wagon1")
+connected_plataform = NodePath("../Wagon2")
+
+[node name="Wagon1" parent="." unique_id=1738444911 instance=ExtResource("9_pvtww")]
+position = Vector2(-1591, 222)
+
+[node name="Wagon2" parent="." unique_id=703714753 instance=ExtResource("9_pvtww")]
+position = Vector2(-2617, 222)
+
+[node name="Wagon3" parent="." unique_id=1782297233 instance=ExtResource("9_pvtww")]
+position = Vector2(-3643, 222)
+
+[node name="CharcoalWagon" parent="." unique_id=1498635914 instance=ExtResource("10_offpl")]
+position = Vector2(-561, 222)
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=1666003687]
+position = Vector2(1521, 169)
+amount = 800
+texture = ExtResource("11_r8qeu")
+lifetime = 15.0
+speed_scale = 3.0
+visibility_rect = Rect2(-2500, -100, 2500, 200)
+process_material = SubResource("ParticleProcessMaterial_272bh")
+
+[node name="GroundBG" type="Parallax2D" parent="." unique_id=1763630387]
+z_index = 1
+scroll_offset = Vector2(-220, 4)
+repeat_size = Vector2(2304, 0)
+autoscroll = Vector2(-1600, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="GroundBG" unique_id=1017954808]
+position = Vector2(31.000002, -851.0001)
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("12_vs6n3")
+centered = false
+
+[node name="Player" parent="." unique_id=1404735622 instance=ExtResource("13_v8p4b")]
+position = Vector2(213, 217)
+JUMP_VELOCITY = 300
+bullets = 30
+grenades = 5
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1198751818]
+position = Vector2(64, 281)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1999574756]
+position = Vector2(144, 0)
+shape = SubResource("RectangleShape2D_efxa6")
+
+[node name="StaticBody2D3" type="StaticBody2D" parent="." unique_id=131756359]
+position = Vector2(-29, 204)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D3" unique_id=783933883]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_dg77c")
+disabled = true
+
+[node name="StaticBody2D4" type="StaticBody2D" parent="." unique_id=1536292988]
+position = Vector2(-1099, 207)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D4" unique_id=1437055182]
+shape = SubResource("RectangleShape2D_dg77c")
+disabled = true
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=945931778]
+position = Vector2(64, 281)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2" unique_id=1415230806]
+position = Vector2(346, -79)
+shape = SubResource("RectangleShape2D_dg77c")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=2098517451]
+stream = ExtResource("14_k5t1m")
+volume_db = -15.0
+autoplay = true
+max_distance = 100000.0
+
+[node name="Enemies" type="Node2D" parent="." unique_id=36498194]
+
+[node name="Boss" parent="." unique_id=1910195492 node_paths=PackedStringArray("player", "enemies") instance=ExtResource("15_ybsl8")]
+position = Vector2(-590, -83)
+life = 20
+cop_scene = ExtResource("16_7ywp6")
+player = NodePath("../Player")
+enemies = NodePath("../Enemies")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1676449799]
+position = Vector2(-1295, 230)
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=165043507]
+position = Vector2(-294, -16.5)
+shape = SubResource("RectangleShape2D_2cqfq")
+
+[node name="Area2D2" type="Area2D" parent="." unique_id=287771757]
+position = Vector2(-2616, 224)
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D2" unique_id=353114669]
+position = Vector2(-4, -8)
+shape = SubResource("RectangleShape2D_yaehf")
+
+[node name="Area2D3" type="Area2D" parent="." unique_id=547646221]
+position = Vector2(-3641, 221)
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D3" unique_id=2032783564]
+position = Vector2(-3.5, -11.5)
+shape = SubResource("RectangleShape2D_074og")
+
+[node name="EnemySpawn" parent="." unique_id=119676114 node_paths=PackedStringArray("player") instance=ExtResource("17_eiske")]
+position = Vector2(-1295, 230)
+enemy_scene = ExtResource("16_7ywp6")
+player = NodePath("../Player")
+
+[node name="EnemySpawn2" parent="." unique_id=1791875782 node_paths=PackedStringArray("player") instance=ExtResource("17_eiske")]
+position = Vector2(-1882, 230)
+enemy_scene = ExtResource("16_7ywp6")
+player = NodePath("../Player")
+
+[node name="EnemySpawn3" parent="." unique_id=335164865 node_paths=PackedStringArray("player") instance=ExtResource("17_eiske")]
+position = Vector2(-2334, 233)
+enemy_scene = ExtResource("16_7ywp6")
+player = NodePath("../Player")
+
+[node name="EnemySpawn4" parent="." unique_id=1860944568 node_paths=PackedStringArray("player") instance=ExtResource("17_eiske")]
+position = Vector2(-2921, 233)
+enemy_scene = ExtResource("16_7ywp6")
+player = NodePath("../Player")
+
+[node name="EnemySpawn5" parent="." unique_id=684991509 node_paths=PackedStringArray("player") instance=ExtResource("17_eiske")]
+position = Vector2(-3349, 223)
+enemy_scene = ExtResource("16_7ywp6")
+player = NodePath("../Player")
+
+[node name="EnemySpawn6" parent="." unique_id=1815965834 node_paths=PackedStringArray("player") instance=ExtResource("17_eiske")]
+position = Vector2(-3936, 223)
+enemy_scene = ExtResource("16_7ywp6")
+player = NodePath("../Player")
+
+[node name="Charcoal" parent="." unique_id=1752703080 instance=ExtResource("18_0mfkg")]
+position = Vector2(-871, 213)
+
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1880094018]
+
+[node name="Timer" type="Timer" parent="." unique_id=510589335]
+wait_time = 10.0
+autostart = true
+
+[node name="RockPile12WhiteSmall" type="Sprite2D" parent="." unique_id=1726824429]
+modulate = Color(0.19607843, 0.21176471, 0.22745098, 1)
+texture_filter = 1
+position = Vector2(-869, 271)
+texture = ExtResource("19_0a8xp")
+
+[node name="Ammunition" parent="." unique_id=2084393090 instance=ExtResource("20_2e6qs")]
+position = Vector2(-175, 223)
+
+[node name="Area2D4" type="Area2D" parent="." unique_id=1154306934]
+position = Vector2(-957, 366)
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D4" unique_id=2129736095]
+position = Vector2(-977.5, 29)
+shape = SubResource("RectangleShape2D_cegan")
+
+[connection signal="tree_exited" from="Wagon1" to="." method="_on_wagon_1_tree_exited"]
+[connection signal="shoot" from="Player" to="Projectiles" method="_on_player_shoot"]
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="Area2D2" to="." method="_on_area_2d_2_body_entered"]
+[connection signal="body_entered" from="Area2D3" to="." method="_on_area_2d_3_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="body_entered" from="Area2D4" to="." method="_on_area_2d_4_body_entered"]
