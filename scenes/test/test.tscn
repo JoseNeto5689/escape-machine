@@ -7,7 +7,6 @@
 [ext_resource type="PackedScene" uid="uid://mmux4b2sprl1" path="res://scenes/enemy/basic_cop/basic_cop.tscn" id="5_oj4i3"]
 [ext_resource type="Texture2D" uid="uid://d2d6ycnfbjo8v" path="res://assets/own/train.png" id="6_1suh2"]
 [ext_resource type="PackedScene" uid="uid://buesw13old04f" path="res://scenes/people_escaping/people_escaping.tscn" id="6_k6n02"]
-[ext_resource type="PackedScene" uid="uid://81l30mnjhyf3" path="res://scenes/health_kit/health_kit.tscn" id="8_2ns80"]
 [ext_resource type="PackedScene" uid="uid://dvsgqprmk6dy5" path="res://scenes/bosses/first boss/boss.tscn" id="8_5unt0"]
 [ext_resource type="PackedScene" uid="uid://dj4n7evuph1fo" path="res://scenes/enemy/projectile.tscn" id="9_saoeg"]
 
@@ -152,9 +151,6 @@ texture = ExtResource("6_1suh2")
 [node name="PeopleEscaping" parent="Train2" unique_id=1035573659 instance=ExtResource("6_k6n02")]
 position = Vector2(-1.4952393, -8.099228)
 scale = Vector2(0.12460362, 0.12460362)
-
-[node name="HealthKit" parent="." unique_id=2046577418 instance=ExtResource("8_2ns80")]
-position = Vector2(3007, 238)
 
 [node name="Boss" parent="." unique_id=1671956517 node_paths=PackedStringArray("player") instance=ExtResource("8_5unt0")]
 position = Vector2(13498, 1515)
