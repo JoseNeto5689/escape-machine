@@ -1,5 +1,6 @@
-
 extends CharacterBody2D
+
+class_name Player
 
 @export var SPEED = 0
 @export var JUMP_VELOCITY = 0
@@ -93,7 +94,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		var mouse_position = get_global_mouse_position()
 		var direction = global_position.direction_to(mouse_position).normalized()
 
-		shoot.emit(direction, global_position, grenade_scene)
+		shoot.emit(direction, "grenade",global_position, grenade_scene)
 
 		if global_position.direction_to(get_global_mouse_position()).x < 0:
 			change_animation(-1)

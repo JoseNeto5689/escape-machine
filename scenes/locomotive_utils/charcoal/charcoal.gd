@@ -4,8 +4,10 @@ signal concluded
 
 @onready var timer := $Timer
 @onready var progress_bar := $TextureProgressBar
+@onready var dialog : Dialog = $Dialog
 
 func _on_timer_timeout() -> void:
+	dialog.show_notification("You get one charcoal", 2)
 	concluded.emit()
 	timer_pause()
 	

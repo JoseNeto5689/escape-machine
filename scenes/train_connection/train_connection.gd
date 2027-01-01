@@ -38,8 +38,6 @@ func _on_area_2d_body_exited(body: Node2D) -> void:
 		body.interact.disconnect(interaction_started)
 	timer_stop()
 	
-	
-	
 func timer_pause():
 	timer.paused = true
 	

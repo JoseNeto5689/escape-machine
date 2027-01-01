@@ -5,13 +5,11 @@ signal concluded
 @onready var timer := $Timer
 @onready var progress_bar := $TextureProgressBar
 
-@export var train_speed : TrainSpeed
 @export var charcoal_speed_value := 0
 
 func _on_timer_timeout() -> void:
 	concluded.emit()
 	timer_pause()
-	train_speed.increase_speed(charcoal_speed_value)
 	
 func _process(_delta: float) -> void:
 	progress_bar.value = get_percentage()

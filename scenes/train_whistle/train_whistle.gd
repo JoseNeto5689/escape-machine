@@ -1,11 +1,11 @@
 extends Node2D
 
-@export var train_speed : TrainSpeed
+signal wistle_used
 
-func interaction_started(player: Node2D, pressed: bool):
+func interaction_started(_player: Node2D, pressed: bool):
 	if pressed:
 		$AudioStreamPlayer2D.play()
-		train_speed.reset()
+		wistle_used.emit()
 	
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	if body.has_signal("interact"):

@@ -1,4 +1,5 @@
 extends MarginContainer
+class_name Dialog
 
 @onready var nine_patch_panel := $NinePatchRect
 @onready var margin_container := $MarginContainer
@@ -6,6 +7,7 @@ extends MarginContainer
 
 @export var max_chars_per_line := 35
 @export var typing_speed := 0.01
+
 
 var dialogues: Array[String] = []
 var current_dialogue := 0
@@ -64,9 +66,6 @@ func break_text(text: String) -> String:
 
 
 func _process(delta: float) -> void:
-	if not is_dialogue_active:
-		return
-
 	if is_typing:
 		typing_timer += delta
 
@@ -77,9 +76,11 @@ func _process(delta: float) -> void:
 			if rich_text.visible_characters >= rich_text.get_total_character_count():
 				is_typing = false
 
+	if not is_dialogue_active:
+		return
+
 	if Input.is_action_just_pressed("next_dialogue"):
 		if is_typing:
-			# Mostra todo o texto imediatamente.
 			rich_text.visible_characters = -1
 			is_typing = false
 		else:
@@ -92,9 +93,33 @@ func end_dialogue() -> void:
 	is_typing = false
 	hide()
 	
+
+func show_notification(message: String, duration: float) -> void:
+	show()
+	if is_typing:
+		return
+
+	nine_patch_panel.show()
+	rich_text.show()
+
+	rich_text.clear()
+	rich_text.text = break_text(message)
+	rich_text.visible_characters = 0
+
+	is_typing = true
+	typing_timer = 0.0
+
+	# Aguarda a digitação terminar.
+	while is_typing:
+		await get_tree().process_frame
+
+	# Aguarda o tempo de exibição.
+	await get_tree().create_timer(duration).timeout
+	
+	rich_text.text = ""
+	rich_text.clear()
+	hide()
+
+
 func _ready() -> void:
-	start_dialogue([
-	"Ola, viajante!",
-	"Voce nao deveria estar aqui.",
-	"Saia deste trem imediatamente!"
-])
+	pass

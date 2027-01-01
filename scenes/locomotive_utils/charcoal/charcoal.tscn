@@ -3,11 +3,13 @@
 [ext_resource type="Script" uid="uid://csr78au1qdivk" path="res://scenes/locomotive_utils/charcoal/charcoal.gd" id="1_rdy7c"]
 [ext_resource type="Texture2D" uid="uid://sjkw1s1aisn2" path="res://assets/ui/progress_bar/progress-bar-circle.png" id="2_q27dv"]
 [ext_resource type="Texture2D" uid="uid://c02stxpguhbn0" path="res://assets/ui/progress_bar/progress-bar-frame.png" id="3_0xsy0"]
+[ext_resource type="PackedScene" uid="uid://ba5fxoovw60jb" path="res://scenes/dialogs/dialog.tscn" id="4_0xsy0"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ckd4n"]
 radius = 15.0
 
 [node name="Charcoal" type="Node2D" unique_id=1752703080]
+scale = Vector2(4, 4)
 script = ExtResource("1_rdy7c")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=175929076]
@@ -40,6 +42,13 @@ tint_progress = Color(0, 1, 0.12941177, 1)
 
 [node name="Timer" type="Timer" parent="." unique_id=1418592420]
 wait_time = 5.0
+
+[node name="Dialog" parent="." unique_id=1226076563 instance=ExtResource("4_0xsy0")]
+offset_left = -58.0
+offset_top = -113.75
+offset_right = 176.0
+offset_bottom = -57.75
+scale = Vector2(0.5, 0.5)
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
 [connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]

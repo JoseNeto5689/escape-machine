@@ -5,10 +5,11 @@
 [ext_resource type="FontFile" uid="uid://brsrd73oh8mj2" path="res://assets/fonts/monogram.ttf" id="2_qv2ta"]
 
 [node name="Dialog" type="MarginContainer" unique_id=1226076563]
-offset_left = 928.0
-offset_top = 480.0
-offset_right = 1040.0
-offset_bottom = 503.0
+visible = false
+offset_left = -112.0
+offset_top = -30.0
+offset_right = 122.0
+offset_bottom = 26.0
 script = ExtResource("1_7uu03")
 
 [node name="NinePatchRect" type="NinePatchRect" parent="." unique_id=1151497858]
@@ -32,7 +33,6 @@ texture_filter = 1
 layout_mode = 2
 theme_override_fonts/normal_font = ExtResource("2_qv2ta")
 theme_override_font_sizes/normal_font_size = 32
-text = "Ola me chamo Jose"
 fit_content = true
 scroll_active = false
 autowrap_mode = 0

@@ -17,6 +17,10 @@ func _on_player_shoot(direction: Vector2, weapon_name: String,spawn: Vector2, pr
 
 			projectile.launch(spawn, random_direction)
 			add_child(projectile)
+	elif weapon_name == "grenade":
+		var projectile := projectile_scene.instantiate() as Node2D
+		projectile.launch(spawn, direction)
+		add_child(projectile)
 	
 #func _on_player_shoot_shotgun(direction: Vector2, spawn: Vector2, projectile_scene: PackedScene) -> void:
 #	var bullet_count = 5
